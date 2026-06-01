@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Usuário</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Cadastro Usuário</h1>
+
+<form method="post" action="ControleUsuarios">
+
+<label>Nome</label>
+<input type="text" name="nome" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Senha</label>
+<input type="password" name="senha" required>
+
+<label>Categoria</label>
+
+<select name="categoria" required>
+
+<option value="">Selecione</option>
+
+<option value="Caminhoneiro">
+Caminhoneiro
+</option>
+
+<option value="Motoboy">
+Motoboy
+</option>
+
+<option value="Motorista de App">
+Motorista de App
+</option>
+
+</select>
+
+<button type="submit">Cadastrar</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

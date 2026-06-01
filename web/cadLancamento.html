@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamentos – Logistix</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Novo Lançamento</h1>
+
+    <form method="post" action="ControleLancamentos">
+
+        <label>Tipo de Lançamento</label>
+        <select name="tipo" id="tipo" required onchange="alterarFormulario()">
+            <option value="">Selecione</option>
+            <option value="Receita">Receita</option>
+            <option value="Despesa">Despesa</option>
+        </select>
+
+        <!-- ── CAMPOS RECEITA ── -->
+        <div id="camposReceita" style="display:none;">
+            <label>Valor da Corrida (R$)</label>
+            <input type="number" step="0.01" min="0" name="valorReceita" placeholder="0,00">
+
+            <label>KM Rodados</label>
+            <input type="number" step="0.1" min="0" name="km" placeholder="0.0">
+        </div>
+
+        <!-- ── CAMPOS DESPESA ── (cada campo em bloco separado — bug corrigido) -->
+        <div id="camposDespesa" style="display:none;">
+            <label>Tipo de Despesa</label>
+            <select name="categoriaDespesa">
+                <option value="">Selecione</option>
+                <option value="Gasolina">Gasolina</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Seguro">Seguro</option>
+            </select>
+
+            <label>Valor da Despesa (R$)</label>
+            <input type="number" step="0.01" min="0" name="valorDespesa" placeholder="0,00">
+        </div>
+
+        <!-- ── VEÍCULO (sempre visível) ── -->
+        <label>Tipo de Veículo</label>
+        <select name="tipoVeiculo" required>
+            <option value="">Selecione</option>
+            <option value="Moto">Moto</option>
+            <option value="Carro">Carro</option>
+            <option value="Caminhão">Caminhão</option>
+        </select>
+
+        <button type="submit">Salvar</button>
+    </form>
+</div>
+
+<script>
+function alterarFormulario() {
+    const tipo    = document.getElementById("tipo").value;
+    const despesa = document.getElementById("camposDespesa");
+    const receita = document.getElementById("camposReceita");
+
+    if (tipo === "Despesa") {
+        despesa.style.display = "block";
+        receita.style.display = "none";
+    } else if (tipo === "Receita") {
+        receita.style.display = "block";
+        despesa.style.display = "none";
+    } else {
+        despesa.style.display = "none";
+        receita.style.display = "none";
+    }
+}
+</script>
+</body>
+</html>

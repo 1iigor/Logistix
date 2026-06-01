@@ -1,0 +1,22 @@
+# ── Credenciais sensíveis ─────────────────────────────────────
+src/java/modelo/Conexao.java
+
+# ── Build do NetBeans ─────────────────────────────────────────
+build/
+dist/
+nbproject/private/
+
+# ── Arquivos compilados ───────────────────────────────────────
+*.class
+*.war
+*.jar
+
+# ── Sistema operacional ───────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs ──────────────────────────────────────────────────────
+*.iml
+.idea/
+.vscode/
